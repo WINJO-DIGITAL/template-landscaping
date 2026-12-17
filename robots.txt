@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://template-landscaping.vercel.app/sitemap.xml
+Sitemap: https://template-landscaping-three.vercel.app/sitemap.xml

@@ -426,3 +426,10 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Photos */
+.project-art img, .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.plan-card--photo { padding: 0; overflow: hidden; }
+.plan-card--photo #hero-art { height: 100%; }
+.hp-field { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.estimator { position: relative; }

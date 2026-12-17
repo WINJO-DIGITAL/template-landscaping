@@ -23,7 +23,7 @@ Lytham, St Annes, Blackpool, Poulton-le-Fylde, Kirkham, Wesham, Freckleton, Wart
 - Phone: 01253 496005 (demo number)
 - WhatsApp: 07700 900105 (Ofcom drama number)
 - Email: hello@example.com
-- Book a free garden survey: https://template-landscaping.vercel.app/#estimator
+- Book a free garden survey: https://template-landscaping-three.vercel.app/#estimator
 
 ## Pages
-- Home: https://template-landscaping.vercel.app/
+- Home: https://template-landscaping-three.vercel.app/

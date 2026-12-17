@@ -81,7 +81,7 @@
      * 5. SEO
      * ---------------------------------------------------------------- */
     seo: {
-      siteUrl: "https://template-landscaping.vercel.app",
+      siteUrl: "https://template-landscaping-three.vercel.app",
       title: "Landscaping, Driveways & Garden Design | Fylde Coast & Lancashire",
       description:
         "Porcelain patios, resin and block driveways, artificial grass and full garden makeovers across the Fylde Coast and Lancashire. Book a free garden survey.",
@@ -116,7 +116,10 @@
         { value: "Fixed", label: "Written price, no surprises" },
         { value: "Tidy", label: "Clean site, every day" }
       ],
-      planCaption: "Example garden plan — porcelain patio, lawn & planting"
+      planCaption: "Example garden plan — porcelain patio, lawn & planting",
+      // Optional hero photo. Set image to "" to show the illustrated garden plan instead.
+      image: "/assets/images/decking-dining.jpg",
+      imageAlt: "Timber decking with outdoor dining table, pergola and planting"
     },
 
     /* ------------------------------------------------------------------
@@ -153,6 +156,8 @@
      *     client's own guide rates, or set showGuidePrice: false to hide.
      * ---------------------------------------------------------------- */
     estimator: {
+      // Where the estimator sends enquiries. Leave as "/api/enquiry" (see api/enquiry.js).
+      endpoint: "/api/enquiry",
       eyebrow: "Instant project estimator",
       title: "Plan your outdoor project in under a minute",
       text: "Tell us what you're planning and we'll prepare a tailored quote ahead of your free survey.",
@@ -195,9 +200,9 @@
       { id: "gardens", label: "Full Gardens" }
     ],
     portfolio: [
-      { title: "Porcelain Patio & Pergola", location: "Lytham", category: "patios", art: "patio", detail: "Large-format porcelain, oak pergola" },
-      { title: "Resin Bound Driveway", location: "St Annes", category: "driveways", art: "resin", detail: "Golden resin with granite sett border" },
-      { title: "Family Garden Makeover", location: "Poulton-le-Fylde", category: "gardens", art: "garden", detail: "Lawn, patio, planting and lighting" },
+      { title: "Stone Patio & Courtyard", location: "Lytham", category: "patios", art: "patio", image: "/assets/images/patio-garden.jpg", alt: "Stone patio seating area with garden furniture, pots and climbers", detail: "Natural stone patio with planting and seating" },
+      { title: "Front Driveway & Lawn", location: "St Annes", category: "driveways", art: "driveway", image: "/assets/images/driveway-house.jpg", alt: "Concrete driveway leading up to a family house with lawn and shrubs", detail: "Driveway with lawn and planted borders" },
+      { title: "Family Garden Makeover", location: "Poulton-le-Fylde", category: "gardens", art: "garden", image: "/assets/images/garden-path.jpg", alt: "Garden path winding through mature shrubs, trees and planting", detail: "Paths, mature planting and seating" },
       { title: "Block Paved Driveway", location: "Blackpool", category: "driveways", art: "driveway", detail: "Charcoal blocks with contrasting edge" },
       { title: "Sandstone Dining Terrace", location: "Kirkham", category: "patios", art: "terrace", detail: "Indian sandstone with raised beds" },
       { title: "Low-Maintenance Rear Garden", location: "Cleveleys", category: "gardens", art: "grass", detail: "Artificial lawn, porcelain path, fencing" }

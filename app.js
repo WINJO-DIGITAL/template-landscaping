@@ -253,7 +253,15 @@
     var nav = $("#site-nav");
     if (nav) nav.innerHTML = (C.nav || []).map(function (n) { return '<a href="' + esc(n.href) + '">' + esc(n.label) + "</a>"; }).join("");
 
-    var heroArt = $("#hero-art"); if (heroArt) heroArt.innerHTML = ART.hero();
+    var heroArt = $("#hero-art");
+    var heroCfg = C.hero || {};
+    if (heroArt) {
+      if (heroCfg.image) {
+        heroArt.innerHTML = '<img class="hero-photo" src="' + esc(heroCfg.image) + '" alt="' + esc(heroCfg.imageAlt || "") + '" width="1300" height="867" fetchpriority="high" decoding="async">';
+        var cap = $(".plan-caption"); if (cap) cap.hidden = true;
+        var pc = $(".plan-card"); if (pc) pc.classList.add("plan-card--photo");
+      } else heroArt.innerHTML = ART.hero();
+    }
     var hl = $("#hero-highlights");
     if (hl) hl.innerHTML = ((C.hero && C.hero.highlights) || []).map(function (h) { return "<div><strong>" + esc(h.value) + "</strong><span>" + esc(h.label) + "</span></div>"; }).join("");
 
@@ -280,7 +288,9 @@
     }).join("");
     var labels = {}; (C.portfolioFilters || []).forEach(function (x) { labels[x.id] = x.label; });
     g.innerHTML = (C.portfolio || []).map(function (p) {
-      var art = (ART[p.art] || ART.garden)();
+      var art = p.image
+        ? '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.title) + '" loading="lazy" decoding="async" width="1200" height="800">'
+        : (ART[p.art] || ART.garden)();
       return '<article class="project reveal" data-category="' + esc(p.category) + '"><div class="project-art">' + art + '</div><div class="project-body">' +
         '<div class="project-meta"><span>' + esc(labels[p.category] || p.category) + "</span><span>" + esc(p.location) + "</span></div>" +
         "<h3>" + esc(p.title) + "</h3><p>" + esc(p.detail) + "</p></div></article>";
@@ -471,7 +481,31 @@
       if (features.whatsapp === false) wa.hidden = true; else wa.href = waLink(text);
       $("#result-email").href = "mailto:" + (contact.email || "") + "?subject=" + encodeURIComponent("Garden survey request — " + d.name) + "&body=" + encodeURIComponent(text);
       showStep(5, true);
+      sendEnquiry(d);
     });
+    function sendEnquiry(d) {
+      var status = $("#result-status");
+      var phone = contact.phone || "";
+      var payload = {
+        name: d.name, phone: d.phone, postcode: d.postcode, timeframe: d.timeframe, notes: d.notes,
+        projectType: state.type.label, area: state.area + " " + state.type.unit,
+        access: state.access ? state.access.label : "", sitePrep: state.prep ? state.prep.label : "",
+        business: (C.brand || {}).name || "", page: location.href,
+        _hp: ($("#est-hp") || {}).value || ""
+      };
+      var fail = function () {
+        if (status) status.textContent = "Sorry, we couldn't send your request automatically. Please send it on WhatsApp or call " + phone + ".";
+      };
+      if (!window.fetch) { fail(); return; }
+      fetch(E.endpoint || "/api/enquiry", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.body && res.body.ok) {
+            if (status) status.textContent = "Your request has been sent. We'll be in touch soon to arrange your free garden survey. You can also send it on WhatsApp.";
+          } else fail();
+        }).catch(fail);
+    }
     $("#est-restart").addEventListener("click", function () { form.reset(); state.type = types[0]; state.access = (E.accessOptions || [])[0]; state.prep = (E.prepOptions || [])[0]; setSliderForType(); showStep(1, true); });
     form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && state.step < 4) { e.preventDefault(); showStep(state.step + 1, true); } });
     showStep(1, false);

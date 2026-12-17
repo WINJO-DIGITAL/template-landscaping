@@ -7,15 +7,15 @@
   <meta name="description" content="Porcelain patios, resin and block driveways, artificial grass and full garden makeovers across the Fylde Coast and Lancashire. Book a free garden survey.">
   <meta name="theme-color" content="#1B3B2B">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://template-landscaping.vercel.app/">
+  <link rel="canonical" href="https://template-landscaping-three.vercel.app/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Greenstone Landscapes &amp; Driveways">
   <meta property="og:title" content="Landscaping, Driveways &amp; Garden Design | Fylde Coast &amp; Lancashire">
   <meta property="og:description" content="Porcelain patios, resin and block driveways and full garden makeovers. Book a free garden survey.">
-  <meta property="og:url" content="https://template-landscaping.vercel.app/">
-  <meta property="og:image" content="https://template-landscaping.vercel.app/og-image.png">
+  <meta property="og:url" content="https://template-landscaping-three.vercel.app/">
+  <meta property="og:image" content="https://template-landscaping-three.vercel.app/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,13 +27,13 @@
   {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
-    "@id": "https://template-landscaping.vercel.app/#business",
+    "@id": "https://template-landscaping-three.vercel.app/#business",
     "name": "Greenstone Landscapes & Driveways",
     "description": "Porcelain patios, resin and block driveways, artificial grass and full garden makeovers across the Fylde Coast and Lancashire.",
-    "url": "https://template-landscaping.vercel.app/",
+    "url": "https://template-landscaping-three.vercel.app/",
     "telephone": "+441253496005",
     "email": "hello@example.com",
-    "image": "https://template-landscaping.vercel.app/og-image.png",
+    "image": "https://template-landscaping-three.vercel.app/og-image.png",
     "priceRange": "££",
     "address": { "@type": "PostalAddress", "addressLocality": "Lytham St Annes", "addressRegion": "Lancashire", "addressCountry": "GB" },
     "areaServed": [
@@ -236,17 +236,18 @@
               <label for="est-notes">Anything else we should know? <span class="opt">(optional)</span></label>
               <textarea id="est-notes" name="notes" rows="3"></textarea>
             </div>
-            <p class="form-note">Template preview: this form doesn't send anything. Your details are only used to prepare the summary below.</p>
+            <div class="hp-field" aria-hidden="true"><label for="est-hp">Leave this field empty</label><input type="text" id="est-hp" name="_hp" tabindex="-1" autocomplete="off"></div>
+            <p class="form-note">We'll use your details only to reply about your garden survey.</p>
           </div>
 
           <div class="est-step est-result" data-step="5" hidden>
             <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
             <h3>Thanks, <span id="result-name">there</span> — here's your project summary</h3>
-            <p class="form-note">Send it to us on WhatsApp or by email and we'll arrange your free garden survey.</p>
+            <p class="form-note" id="result-status" role="status" aria-live="polite">Sending your request…</p>
             <div class="est-result-summary" id="result-summary"></div>
             <div class="est-result-actions">
               <a class="btn btn--whatsapp" id="result-whatsapp" data-whatsapp href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-              <a class="btn btn--dark" id="result-email" href="#">Send by email</a>
+              <a class="btn btn--dark" id="result-email" href="#">Email us instead</a>
               <button class="btn btn--ghost" type="button" id="est-restart">Start again</button>
             </div>
           </div>

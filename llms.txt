@@ -1,0 +1,29 @@
+# Greenstone Landscapes & Driveways (WINJO Digital Template Preview)
+
+> Example landscaping, driveway and garden design business serving the Fylde Coast and Lancashire, UK. This website is a WINJO Digital template preview; all business details, reviews and projects are examples.
+
+## Services
+- Porcelain and natural stone patios
+- Resin bound and block paved driveways
+- Garden design and full garden makeovers
+- Artificial grass and turfing
+- Fencing and decking
+- Walls, steps, raised beds and garden features
+
+## How it works
+1. Free measure and garden survey
+2. Design, material samples and fixed written quote
+3. Groundworks and build
+4. Handover and care guide
+
+## Areas covered
+Lytham, St Annes, Blackpool, Poulton-le-Fylde, Kirkham, Wesham, Freckleton, Warton, Wrea Green, Cleveleys, Thornton, Fleetwood, Bispham, Preston, Garstang, Lancaster.
+
+## Contact (example details)
+- Phone: 01253 496005 (demo number)
+- WhatsApp: 07700 900105 (Ofcom drama number)
+- Email: hello@example.com
+- Book a free garden survey: https://template-landscaping.vercel.app/#estimator
+
+## Pages
+- Home: https://template-landscaping.vercel.app/
